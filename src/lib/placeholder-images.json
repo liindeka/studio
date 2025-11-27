@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-image",
+      "description": "A modern workspace with a person working on a laptop, with an abstract resume design overlay.",
+      "imageUrl": "https://images.unsplash.com/photo-1623679116710-78b05d2fe2f3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bW9kZXJuJTIwd29ya3NwYWNlfGVufDB8fHx8MTc2NDIzNTI2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern workspace"
+    },
+    {
+      "id": "template-1",
+      "description": "Thumbnail for a classic and clean resume template.",
+      "imageUrl": "https://images.unsplash.com/photo-1760405456789-aa8e3c6601ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyZXN1bWUlMjB0ZW1wbGF0ZXxlbnwwfHx8fDE3NjQyMzcwOTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "resume template"
+    },
+    {
+      "id": "template-2",
+      "description": "Thumbnail for a modern and bold resume template.",
+      "imageUrl": "https://images.unsplash.com/photo-1746422029243-e1de8b0e40be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZXN1bWUlMjBkZXNpZ258ZW58MHx8fHwxNzY0MjQ3NjA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "resume design"
+    },
+    {
+      "id": "template-3",
+      "description": "Thumbnail for a creative and visual resume template.",
+      "imageUrl": "https://images.unsplash.com/photo-1605007624033-0a4f49cd5163?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjcmVhdGl2ZSUyMGxheW91dHxlbnwwfHx8fDE3NjQxODEzOTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "creative layout"
+    },
+    {
+      "id": "template-4",
+      "description": "Thumbnail for a minimalist and elegant resume template.",
+      "imageUrl": "https://images.unsplash.com/photo-1629946524864-d603024648fc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtaW5pbWFsaXN0JTIwZGVzaWdufGVufDB8fHx8MTc2NDIzNzA5OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minimalist design"
+    },
+    {
+      "id": "template-5",
+      "description": "Thumbnail for a professional and corporate resume template.",
+      "imageUrl": "https://images.unsplash.com/photo-1763739533280-602fda25d0e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwcm9mZXNzaW9uYWwlMjBkb2N1bWVudHxlbnwwfHx8fDE3NjQyMjg0ODN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional document"
+    },
+    {
+      "id": "avatar-placeholder",
+      "description": "A placeholder image for a user's avatar.",
+      "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjQxNDg4ODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
 }
