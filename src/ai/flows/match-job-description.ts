@@ -20,6 +20,9 @@ export type MatchJobDescriptionInput = z.infer<typeof MatchJobDescriptionInputSc
 const MatchJobDescriptionOutputSchema = z.object({
   matchingKeywords: z.array(z.string()).describe('Keywords and skills from the job description that are present in the resume.'),
   missingKeywords: z.array(z.string()).describe('Keywords and skills from the job description that are missing from the resume.'),
+  matchPercentage: z.number().describe('The percentage match between the resume and the job description, from 0 to 100.'),
+  assessment: z.string().describe('A brief assessment of the candidate\'s chances for the job.'),
+  recommendations: z.array(z.string()).describe('Actionable recommendations for the candidate to improve their resume and chances.'),
 });
 export type MatchJobDescriptionOutput = z.infer<typeof MatchJobDescriptionOutputSchema>;
 
@@ -31,13 +34,17 @@ const prompt = ai.definePrompt({
   name: 'matchJobDescriptionPrompt',
   input: {schema: MatchJobDescriptionInputSchema},
   output: {schema: MatchJobDescriptionOutputSchema},
-  prompt: `You are an AI assistant designed to analyze a resume and a job description and identify matching and missing keywords and skills.
+  prompt: `You are an AI assistant designed to analyze a resume and a job description. Your goal is to provide a comprehensive analysis for the job seeker.
 
   Resume Text: {{{resumeText}}}
 
   Job Description Text: {{{jobDescriptionText}}}
 
-  Analyze the resume and job description. Extract keywords and skills from both. Determine which keywords and skills from the job description are present in the resume and which are missing.  Return the matching and missing keywords and skills as arrays.
+  Analyze the resume and job description. Extract keywords and skills from both. 
+  1.  Determine which keywords and skills from the job description are present in the resume and which are missing. Return these as 'matchingKeywords' and 'missingKeywords'.
+  2.  Calculate a 'matchPercentage' (0-100) based on how well the resume aligns with the job requirements.
+  3.  Provide a concise 'assessment' of the candidate's chances (e.g., "Strong candidate", "Needs improvement").
+  4.  Provide a list of actionable 'recommendations' to improve the resume for this specific job.
   `,
 });
 

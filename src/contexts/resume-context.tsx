@@ -3,11 +3,9 @@
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { ResumeData, Template } from '@/types';
 import { initialResumeData } from '@/lib/data';
+import type { MatchJobDescriptionOutput } from '@/ai/flows/match-job-description';
 
-export type JobMatchAnalysis = {
-  matchingKeywords: string[];
-  missingKeywords: string[];
-};
+export type JobMatchAnalysis = MatchJobDescriptionOutput;
 
 type ResumeContextType = {
   resumeData: ResumeData;
