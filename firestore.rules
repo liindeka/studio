@@ -1,0 +1,124 @@
+/**
+ * Core Philosophy: This ruleset enforces a strict user-ownership model. All user-generated
+ * content, such as profiles and resumes, is private and accessible only by the user who
+ * created it. Publicly accessible data, like resume templates, is segregated into a
+ * separate read-only collection. The security model relies exclusively on the user's
+ * Firebase Authentication UID for authorization decisions.
+ *
+ * Data Structure: All private user data is hierarchically organized under the /users/{userId}
+ * path. A user's profile is stored at /users/{userId}, and their resumes are stored in a
+ * subcollection at /users/{userId}/resumes/{resumeId}. Public resume templates are stored
+ * in a separate top-level collection at /templates/{templateId}.
+ *
+ * Key Security Decisions:
+ * - User Enumeration is Disallowed: Listing the top-level /users collection is explicitly
+ *   forbidden to protect user privacy and prevent data scraping.
+ * - Strict Ownership: Users can only read, create, update, or delete their own data.
+ *   There are no collaborative or shared data features in this model.
+ * - Public Read-Only Templates: The /templates collection is readable by anyone, including
+ *   unauthenticated users, but is locked down to prevent any client-side writes. This
+ *   ensures template integrity.
+ * - Default Deny: Any operation not explicitly granted is denied.
+ *
+ * Denormalization for Authorization: To ensure fast and secure access control, resume documents
+ * stored under /users/{userId}/resumes/{resumeId} contain a denormalized `userProfileId` field.
+ * This allows security rules to verify ownership directly from the resume document itself
+ * during creation and updates, avoiding costly and complex `get()` calls to parent documents.
+ * This approach simplifies rules and enhances performance.
+ *
+ * Structural Segregation: The ruleset leverages structural segregation for security.
+ * Private data (profiles, resumes) is nested within a user-specific path, creating a clear
+ * security boundary. Public data (templates) is stored in a separate top-level collection,
+ * allowing for simple, wide-open read rules without compromising the security of user data.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for reusable logic
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // Checks if the requesting user's UID matches the document's owner ID.
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+    
+    // Checks for ownership on existing documents for update/delete operations.
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+    
+    // Validates that the user's ID is correctly set in the document during creation.
+    function isUserProfileConsistentOnCreate(userId) {
+      return request.resource.data.id == userId;
+    }
+
+    // Ensures the user's ID is immutable during updates.
+    function isUserProfileConsistentOnUpdate() {
+      return request.resource.data.id == resource.data.id;
+    }
+
+    // Validates that the resume's owner ID is correctly set during creation.
+    function isResumeOwnershipConsistentOnCreate(userId) {
+      return request.resource.data.userProfileId == userId;
+    }
+
+    // Ensures the resume's owner ID is immutable during updates.
+    function isResumeOwnershipConsistentOnUpdate() {
+      return request.resource.data.userProfileId == resource.data.userProfileId;
+    }
+
+    /**
+     * @description Manages user profiles. A user can create their own profile and can only
+     *              read, update, or delete their own document. Listing all users is forbidden.
+     * @path /users/{userId}
+     * @allow (create) An authenticated user creating their own profile: `request.auth.uid == userId`.
+     * @deny (get) A user trying to read another user's profile: `request.auth.uid != userId`.
+     * @deny (list) Any user trying to list all profiles in the `/users` collection.
+     * @principle Restricts access to a user's own data tree and prevents user enumeration.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isUserProfileConsistentOnCreate(userId);
+      allow update: if isExistingOwner(userId) && isUserProfileConsistentOnUpdate();
+      allow delete: if isExistingOwner(userId);
+
+      /**
+       * @description Manages a user's private resumes. Access is restricted to the owner of
+       *              the parent user profile document.
+       * @path /users/{userId}/resumes/{resumeId}
+       * @allow (create) An authenticated user creating a resume under their own profile.
+       * @deny (list) A user trying to list resumes belonging to another user.
+       * @principle Enforces hierarchical ownership. Access to this subcollection is
+       *            governed entirely by the parent user's ID.
+       */
+      match /resumes/{resumeId} {
+        allow get: if isOwner(userId);
+        allow list: if isOwner(userId);
+        allow create: if isOwner(userId) && isResumeOwnershipConsistentOnCreate(userId);
+        allow update: if isExistingOwner(userId) && isResumeOwnershipConsistentOnUpdate();
+        allow delete: if isExistingOwner(userId);
+      }
+    }
+
+    /**
+     * @description Provides public, read-only access to resume templates.
+     * @path /templates/{templateId}
+     * @allow (get, list) Any user, including unauthenticated ones, can read templates.
+     * @deny (create, update, delete) All write operations are forbidden from the client to
+     *       protect the integrity of the templates.
+     * @principle Segregates public data into a read-only collection for universal access
+     *            while maintaining strict write controls.
+     */
+    match /templates/{templateId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+  }
+}
