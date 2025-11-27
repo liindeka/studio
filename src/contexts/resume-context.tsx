@@ -8,6 +8,8 @@ import { useUser } from '@/firebase';
 
 export type JobMatchAnalysis = MatchJobDescriptionOutput;
 
+export type ActiveDashboardTab = 'editor' | 'job-matcher' | 'keyword-optimizer';
+
 type ResumeContextType = {
   resumeData: ResumeData;
   setResumeData: (data: ResumeData) => void;
@@ -17,6 +19,8 @@ type ResumeContextType = {
   setJobMatchAnalysis: (analysis: JobMatchAnalysis | null) => void;
   loading: Record<string, boolean>;
   setLoading: (key: string, value: boolean) => void;
+  activeTab: ActiveDashboardTab;
+  setActiveTab: (tab: ActiveDashboardTab) => void;
 };
 
 const ResumeContext = createContext<ResumeContextType | undefined>(undefined);
@@ -26,6 +30,7 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
   const [selectedTemplate, setSelectedTemplate] = useState<Template>('classic');
   const [jobMatchAnalysis, setJobMatchAnalysis] = useState<JobMatchAnalysis | null>(null);
   const [loading, setLoadingState] = useState<Record<string, boolean>>({});
+  const [activeTab, setActiveTab] = useState<ActiveDashboardTab>('editor');
   const { user } = useUser();
 
   useEffect(() => {
@@ -51,6 +56,8 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
     setJobMatchAnalysis,
     loading,
     setLoading,
+    activeTab,
+    setActiveTab,
   };
 
   return (

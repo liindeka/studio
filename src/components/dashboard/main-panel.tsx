@@ -5,10 +5,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ResumeEditorForm from "./resume-editor-form";
 import JobMatchAnalyzer from "./job-match-analyzer";
 import KeywordOptimizer from "./keyword-optimizer";
+import { useResume } from "@/contexts/resume-context";
 
 export default function MainPanel() {
+  const { activeTab, setActiveTab } = useResume();
   return (
-    <Tabs defaultValue="editor">
+    <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as any)}>
       <div className="flex items-center px-4 pt-4">
         <TabsList>
           <TabsTrigger value="editor">

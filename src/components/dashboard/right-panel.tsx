@@ -7,9 +7,15 @@ export default function RightPanel() {
   return (
     <Card>
         <CardContent className="p-4 space-y-6">
-            <TemplateSelector />
-            <AtsCheck />
-            <ExportResume />
+            <div id="template-selector">
+              <TemplateSelector />
+            </div>
+            <div id="ats-check">
+              <AtsCheck />
+            </div>
+            <div id="export-resume">
+              <ExportResume />
+            </div>
         </CardContent>
     </Card>
   );
