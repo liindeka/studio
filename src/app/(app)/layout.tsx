@@ -1,3 +1,5 @@
+'use client';
+
 import {
   SidebarProvider,
   Sidebar,
@@ -24,10 +26,19 @@ import {
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { ResumeProvider } from "@/contexts/resume-context";
+import { useAuth, useUser } from "@/firebase";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const avatarImage = PlaceHolderImages.find(p => p.id === 'avatar-placeholder');
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
+
+  const handleLogout = () => {
+    auth.signOut();
+  };
+
   return (
     <ResumeProvider>
       <SidebarProvider>
@@ -82,19 +93,33 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             </SidebarMenu>
           </SidebarContent>
           <SidebarFooter>
-            <div className="flex items-center gap-3">
-              <Avatar className="h-9 w-9">
-                {avatarImage && <AvatarImage src={avatarImage.imageUrl} alt="User Avatar" />}
-                <AvatarFallback>SN</AvatarFallback>
-              </Avatar>
-              <div className="flex flex-col text-sm overflow-hidden">
-                <span className="font-medium truncate">Sbahle ngidi</span>
-                <span className="text-muted-foreground truncate">alex.doe@email.com</span>
+            {isUserLoading ? (
+              <div className="flex items-center gap-3">
+                <Skeleton className="h-9 w-9 rounded-full" />
+                <div className="flex flex-col gap-1 text-sm overflow-hidden">
+                  <Skeleton className="h-4 w-24" />
+                  <Skeleton className="h-3 w-32" />
+                </div>
               </div>
-              <Button variant="ghost" size="icon" className="ml-auto" asChild>
-                <a href="/login"><LogOut /></a>
+            ) : user ? (
+              <div className="flex items-center gap-3">
+                <Avatar className="h-9 w-9">
+                  <AvatarImage src={user.photoURL || avatarImage?.imageUrl} alt="User Avatar" />
+                  <AvatarFallback>{user.displayName?.charAt(0) || user.email?.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div className="flex flex-col text-sm overflow-hidden">
+                  <span className="font-medium truncate">{user.displayName || 'User'}</span>
+                  <span className="text-muted-foreground truncate">{user.email}</span>
+                </div>
+                <Button variant="ghost" size="icon" className="ml-auto" onClick={handleLogout}>
+                  <LogOut />
+                </Button>
+              </div>
+            ) : (
+               <Button asChild className="w-full">
+                <a href="/login">Log In</a>
               </Button>
-            </div>
+            )}
           </SidebarFooter>
         </Sidebar>
         <SidebarInset>

@@ -10,9 +10,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { signupSchema, type SignupSchema } from '@/lib/schemas';
+import { useAuth } from '@/firebase';
+import { initiateEmailSignUp } from '@/firebase/non-blocking-login';
+import { useToast } from '@/hooks/use-toast';
+import { useEffect } from 'react';
+import { useUser } from '@/firebase';
+import { updateProfile } from 'firebase/auth';
 
 export default function SignupPage() {
   const router = useRouter();
+  const auth = useAuth();
+  const { toast } = useToast();
+  const { user, isUserLoading } = useUser();
+
   const form = useForm<SignupSchema>({
     resolver: zodResolver(signupSchema),
     defaultValues: {
@@ -22,10 +32,37 @@ export default function SignupPage() {
     },
   });
 
-  const onSubmit = (data: SignupSchema) => {
-    console.log('Signup submitted', data);
-    // Mock successful signup and redirect to email verification
-    router.push('/verify-email');
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isUserLoading, router]);
+
+  const onSubmit = async (data: SignupSchema) => {
+    try {
+      // This part is tricky because createUserWithEmailAndPassword doesn't return the user directly in a non-blocking way
+      // We will create the user, then listen for the user object to be available, then update profile.
+      await initiateEmailSignUp(auth, data.email, data.password);
+      
+      const unsubscribe = auth.onAuthStateChanged(async (firebaseUser) => {
+        if (firebaseUser) {
+          unsubscribe(); // Stop listening
+          await updateProfile(firebaseUser, { displayName: data.name });
+          toast({
+            title: 'Account Created',
+            description: 'Redirecting to your dashboard...',
+          });
+          router.push('/dashboard');
+        }
+      });
+
+    } catch (error: any) {
+      toast({
+        variant: 'destructive',
+        title: 'Sign Up Failed',
+        description: error.message || 'An unexpected error occurred.',
+      });
+    }
   };
 
   return (

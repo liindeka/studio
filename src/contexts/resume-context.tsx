@@ -1,9 +1,10 @@
 'use client';
 
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode, useEffect } from 'react';
 import type { ResumeData, Template } from '@/types';
 import { initialResumeData } from '@/lib/data';
 import type { MatchJobDescriptionOutput } from '@/ai/flows/match-job-description';
+import { useUser } from '@/firebase';
 
 export type JobMatchAnalysis = MatchJobDescriptionOutput;
 
@@ -25,6 +26,17 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
   const [selectedTemplate, setSelectedTemplate] = useState<Template>('classic');
   const [jobMatchAnalysis, setJobMatchAnalysis] = useState<JobMatchAnalysis | null>(null);
   const [loading, setLoadingState] = useState<Record<string, boolean>>({});
+  const { user } = useUser();
+
+  useEffect(() => {
+    if (user) {
+      setResumeData(prev => ({
+        ...prev,
+        fullName: user.displayName || prev.fullName,
+        email: user.email || prev.email,
+      }));
+    }
+  }, [user]);
 
   const setLoading = (key: string, value: boolean) => {
     setLoadingState(prev => ({ ...prev, [key]: value }));

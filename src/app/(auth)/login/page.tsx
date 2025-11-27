@@ -12,10 +12,16 @@ import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { loginSchema, type LoginSchema } from '@/lib/schemas';
 import { useToast } from '@/hooks/use-toast';
+import { initiateEmailSignIn } from '@/firebase/non-blocking-login';
+import { useAuth } from '@/firebase';
+import { useEffect } from 'react';
+import { useUser } from '@/firebase';
 
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
 
   const form = useForm<LoginSchema>({
     resolver: zodResolver(loginSchema),
@@ -26,14 +32,18 @@ export default function LoginPage() {
     },
   });
 
+  useEffect(() => {
+    if (!isUserLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isUserLoading, router]);
+
   const onSubmit = (data: LoginSchema) => {
-    console.log('Login submitted', data);
-    // Mock successful login
+    initiateEmailSignIn(auth, data.email, data.password);
     toast({
-      title: 'Login Successful',
-      description: 'Redirecting to your dashboard...',
+      title: 'Login Submitted',
+      description: 'Please wait while we log you in...',
     });
-    router.push('/dashboard');
   };
 
   return (
