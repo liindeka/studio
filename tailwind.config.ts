@@ -45,6 +45,12 @@ export default {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
         },
+        professional: {
+          DEFAULT: '#4A5568', // slate-700
+          dark: '#2D3748', // slate-800
+          light: '#E2E8F0', // slate-200
+          ultralight: '#F7FAFC', // slate-50
+        },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
