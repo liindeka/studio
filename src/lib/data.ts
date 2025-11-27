@@ -1,7 +1,7 @@
 import type { ResumeData } from "@/types";
 
 export const initialResumeData: ResumeData = {
-  fullName: "Alex Doe",
+  fullName: "Sbahle ngidi",
   email: "alex.doe@email.com",
   phoneNumber: "(123) 456-7890",
   linkedIn: "https://linkedin.com/in/alexdoe",

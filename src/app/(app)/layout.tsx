@@ -85,10 +85,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-3">
               <Avatar className="h-9 w-9">
                 {avatarImage && <AvatarImage src={avatarImage.imageUrl} alt="User Avatar" />}
-                <AvatarFallback>AD</AvatarFallback>
+                <AvatarFallback>SN</AvatarFallback>
               </Avatar>
               <div className="flex flex-col text-sm overflow-hidden">
-                <span className="font-medium truncate">Alex Doe</span>
+                <span className="font-medium truncate">Sbahle ngidi</span>
                 <span className="text-muted-foreground truncate">alex.doe@email.com</span>
               </div>
               <Button variant="ghost" size="icon" className="ml-auto" asChild>
