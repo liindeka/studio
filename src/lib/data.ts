@@ -1,10 +1,10 @@
 import type { ResumeData } from "@/types";
 
 export const initialResumeData: ResumeData = {
-  fullName: "Sbahle ngidi",
-  email: "alex.doe@email.com",
+  fullName: "Sbahle Ngidi",
+  email: "sbahle.ngidi@email.com",
   phoneNumber: "(123) 456-7890",
-  linkedIn: "https://linkedin.com/in/alexdoe",
+  linkedIn: "https://linkedin.com/in/sbahlengidi",
   summary: "A passionate and results-driven professional with experience in software development and project management. Eager to leverage technical skills to build innovative solutions.",
   experience: [
     {

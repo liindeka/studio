@@ -81,7 +81,7 @@ export default function SignupPage() {
                 <FormItem>
                   <FormLabel>Full Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Sbahle ngidi" {...field} />
+                    <Input placeholder="Sbahle Ngidi" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
