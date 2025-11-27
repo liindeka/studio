@@ -15,7 +15,7 @@
     {
       "id": "template-2",
       "description": "Thumbnail for a modern and bold resume template.",
-      "imageUrl": "https://images.unsplash.com/photo-1746422029243-e1de8b0e40be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZXN1bWUlMjBkZXNpZ258ZW58MHx8fHwxNzY0MjQ3NjA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1746422029243-e1de8b0e40be?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxyZXN1bWUlMjBkZXNpZ258ZW58MHx8fHwxNzY0MjQzNjA4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "resume design"
     },
     {
@@ -38,8 +38,8 @@
     },
     {
       "id": "avatar-placeholder",
-      "description": "A professional portrait of a smiling brown-skinned black woman in a work setting.",
-      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBibGFjayUyMHdvbWFufGVufDB8fHx8MTY5OTI4NjM4N3ww&ixlib=rb-4.0.3&q=80&w=1080",
+      "description": "A professional portrait of a smiling black woman in a work setting.",
+      "imageUrl": "https://images.unsplash.com/photo-1534751516642-a1af1ef26a56?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBibGFjayUyMHdvbWFufGVufDB8fHx8MTc2NDMwNDQ0NHww&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "professional woman"
     }
   ]
