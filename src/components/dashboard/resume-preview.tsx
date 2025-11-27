@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import { Linkedin, Mail, Phone, MapPin, Globe } from 'lucide-react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { ScrollArea } from '../ui/scroll-area';
 
 // A simple component to render the resume based on the selected template
 export default function ResumePreview() {
@@ -328,15 +329,15 @@ export default function ResumePreview() {
   };
   
   return (
-    <Card id="resume-preview" className="h-full">
-      <CardContent className="p-0">
-        <div className={cn(
-          "aspect-[8.5/11] w-full bg-white text-black shadow-lg overflow-hidden",
-          "print:shadow-none print:p-0 print:m-0"
-        )}>
-          {renderTemplate()}
-        </div>
-      </CardContent>
+    <Card id="resume-preview" className="h-full overflow-hidden">
+        <ScrollArea className="h-full">
+            <div className={cn(
+              "min-h-full w-full bg-white text-black shadow-lg",
+              "print:shadow-none print:p-0 print:m-0"
+            )} style={{ transformOrigin: 'top left' }}>
+              {renderTemplate()}
+            </div>
+        </ScrollArea>
     </Card>
   );
 }
