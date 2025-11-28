@@ -85,9 +85,9 @@ export default function ResumePreview() {
         </div>
         <div className="mt-8 space-y-4 text-xs">
             <h3 className="font-headline font-bold uppercase tracking-wider text-gray-500">Contact</h3>
-            <span className="flex items-center gap-2"><Mail className="w-4 h-4 text-primary" />{resumeData.email}</span>
-            <span className="flex items-center gap-2"><Phone className="w-4 h-4 text-primary" />{resumeData.phoneNumber}</span>
-            {resumeData.linkedIn && <span className="flex items-center gap-2"><Linkedin className="w-4 h-4 text-primary" />{resumeData.linkedIn}</span>}
+            <span className="flex items-center gap-2" style={{wordBreak: 'break-all'}}><Mail className="w-4 h-4 text-primary shrink-0" />{resumeData.email}</span>
+            <span className="flex items-center gap-2"><Phone className="w-4 h-4 text-primary shrink-0" />{resumeData.phoneNumber}</span>
+            {resumeData.linkedIn && <span className="flex items-center gap-2" style={{wordBreak: 'break-all'}}><Linkedin className="w-4 h-4 text-primary shrink-0" />{resumeData.linkedIn}</span>}
         </div>
          <div className="mt-6 space-y-2">
           <h3 className="font-headline font-bold uppercase tracking-wider text-gray-500 text-xs">Skills</h3>
@@ -166,9 +166,9 @@ export default function ResumePreview() {
                 <div>
                     <h2 className="text-lg font-bold uppercase font-headline text-primary mb-3">Contact</h2>
                      <div className="space-y-2">
-                        <span className="flex items-center gap-2"><Mail className="w-4 h-4 text-primary" />{resumeData.email}</span>
-                        <span className="flex items-center gap-2"><Phone className="w-4 h-4 text-primary" />{resumeData.phoneNumber}</span>
-                        {resumeData.linkedIn && <span className="flex items-center gap-2"><Linkedin className="w-4 h-4 text-primary" />{resumeData.linkedIn}</span>}
+                        <span className="flex items-center gap-2" style={{wordBreak: 'break-all'}}><Mail className="w-4 h-4 text-primary shrink-0" />{resumeData.email}</span>
+                        <span className="flex items-center gap-2"><Phone className="w-4 h-4 text-primary shrink-0" />{resumeData.phoneNumber}</span>
+                        {resumeData.linkedIn && <span className="flex items-center gap-2" style={{wordBreak: 'break-all'}}><Linkedin className="w-4 h-4 text-primary shrink-0" />{resumeData.linkedIn}</span>}
                     </div>
                 </div>
                  <div>
@@ -195,9 +195,9 @@ export default function ResumePreview() {
         <header className="mb-8">
             <h1 className="text-4xl font-extrabold tracking-wider font-headline">{resumeData.fullName}</h1>
              <div className="flex items-center gap-6 text-xs mt-3 text-gray-500">
-                <span>{resumeData.email}</span>
+                <span style={{wordBreak: 'break-all'}}>{resumeData.email}</span>
                 <span>{resumeData.phoneNumber}</span>
-                <span>{resumeData.linkedIn}</span>
+                <span style={{wordBreak: 'break-all'}}>{resumeData.linkedIn}</span>
             </div>
         </header>
 
@@ -285,9 +285,9 @@ export default function ResumePreview() {
            <h2 className="text-professional-dark font-headline font-bold uppercase tracking-widest text-sm mb-3">
             Contact
           </h2>
-          <p className="flex items-center gap-2"><Mail size={14} /> {resumeData.email}</p>
-          <p className="flex items-center gap-2"><Phone size={14} /> {resumeData.phoneNumber}</p>
-          <p className="flex items-center gap-2"><Globe size={14} /> {resumeData.linkedIn}</p>
+          <p className="flex items-center gap-2" style={{wordBreak: 'break-all'}}><Mail size={14} className="shrink-0" /> {resumeData.email}</p>
+          <p className="flex items-center gap-2"><Phone size={14} className="shrink-0" /> {resumeData.phoneNumber}</p>
+          {resumeData.linkedIn && <p className="flex items-center gap-2" style={{wordBreak: 'break-all'}}><Linkedin size={14} className="shrink-0" /> {resumeData.linkedIn}</p>}
         </section>
 
         <section className="mb-6">
