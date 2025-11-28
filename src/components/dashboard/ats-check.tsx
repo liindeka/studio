@@ -158,7 +158,9 @@ export default function AtsCheck() {
                          <div className="w-full space-y-2">
                             {analysis.checks.map(check => (
                                 <div key={check.id} className="flex items-start text-sm">
-                                    {check.passed ? <CheckCircle className="h-4 w-4 mr-2 mt-0.5 text-green-500 shrink-0" /> : <XCircle className="h-4 w-4 mr-2 mt-0.5 text-destructive shrink-0" />}
+                                    {check.passed ? 
+                                        <CheckCircle className="h-4 w-4 mr-2 mt-0.5 text-green-500 shrink-0" /> : 
+                                        <XCircle className="h-4 w-4 mr-2 mt-0.5 text-destructive shrink-0" />}
                                     <div>
                                         <span className="font-medium">{check.name}</span>
                                         <p className="text-xs text-muted-foreground">{check.reasoning}</p>
@@ -167,7 +169,7 @@ export default function AtsCheck() {
                             ))}
                          </div>
                           <div>
-                            <h4 className="font-semibold mb-2">Recommendations</h4>
+                            <h4 className="font-semibold mb-2">Suggestions for Improvement</h4>
                             <div className="flex flex-wrap gap-2">
                                 {analysis.recommendations.map((rec, i) => (
                                     <Badge key={i} variant="outline">{rec}</Badge>
